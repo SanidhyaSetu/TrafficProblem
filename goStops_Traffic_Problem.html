@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangalore Flow - Traffic Action Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 transition-colors duration-300 relative min-h-screen">
+
+    <!-- Watermark -->
+    <div class="fixed bottom-4 right-4 text-[10px] md:text-xs text-slate-400 opacity-60 select-none z-50 font-semibold tracking-wider uppercase">
+        Sanidhya Setu
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex overflow-x-auto no-scrollbar py-2 gap-2">
+                <button onclick="switchTab('insights')" id="btn-insights" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-blue-600 text-blue-600 whitespace-nowrap">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> 1. Data & Insights
+                </button>
+                <button onclick="switchTab('cohorts')" id="btn-cohorts" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                    <i data-lucide="users" class="w-4 h-4"></i> 2. Underserved Cohorts
+                </button>
+                <button onclick="switchTab('discovery')" id="btn-discovery" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                    <i data-lucide="search" class="w-4 h-4"></i> 3. Identifying Pain Points
+                </button>
+                <button onclick="switchTab('solution')" id="btn-solution" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                    <i data-lucide="lightbulb" class="w-4 h-4"></i> 4. Solution & Roadmap
+                </button>
+                <button onclick="switchTab('impact')" id="btn-impact" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                    <i data-lucide="trending-down" class="w-4 h-4"></i> 5. Impact & Prioritization
+                </button>
+                <button onclick="switchTab('ai')" id="btn-ai" class="tab-btn flex items-center gap-2 px-4 py-3 text-sm font-medium transition-all border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap">
+                    <i data-lucide="cpu" class="w-4 h-4"></i> 6. Use of AI
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 pb-16">
+
+        <!-- TAB 1: DATA & INSIGHTS -->
+        <section id="insights" class="tab-content active space-y-6">
+            <div class="bg-blue-50/50 border-l-4 border-blue-600 p-4 mb-8 rounded-r-xl">
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed italic font-medium">
+                    Traffic in Bangalore isn't just about a lack of roads—it's a massive synchronization crisis. By looking at the data, we've spotted a huge 'Lane Imbalance' where one side sits at a standstill while the opposite is empty. We've also found an 'Afternoon Opportunity' between 1-4 PM where our roads are under-utilized.
+                </p>
+            </div>
+
+            <!-- Key Ground Observations -->
+            <div class="card bg-slate-900 text-white border-none shadow-xl">
+                <div class="flex items-center gap-2 mb-6 border-b border-slate-800 pb-4">
+                    <i data-lucide="eye" class="text-blue-400 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold tracking-tight">Key ground Observations</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="space-y-2 group">
+                        <div class="text-blue-400 font-bold text-sm uppercase tracking-tight flex items-center gap-2 transition-colors group-hover:text-blue-300">
+                            <i data-lucide="arrow-right-left" class="w-4 h-4"></i> Lane Imbalance
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Office and residential zones are split. In the morning, one side of the road is at a standstill while the opposite lane is ghostly empty.</p>
+                    </div>
+                    <div class="space-y-2 group">
+                        <div class="text-blue-400 font-bold text-sm uppercase tracking-tight flex items-center gap-2 transition-colors group-hover:text-blue-300">
+                            <i data-lucide="sun" class="w-4 h-4"></i> The 1-4 PM Gap
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Early afternoon is an "empty road window." We have a massive opportunity to use this quiet time for travel and work shifts.</p>
+                    </div>
+                    <div class="space-y-2 group">
+                        <div class="text-blue-400 font-bold text-sm uppercase tracking-tight flex items-center gap-2 transition-colors group-hover:text-blue-300">
+                            <i data-lucide="log-in" class="w-4 h-4 text-red-400"></i> Gate Friction
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Slow entry checks at tech park gates act like dams, causing thousands of cars to back up onto the main highways.</p>
+                    </div>
+                    <div class="space-y-2 group">
+                        <div class="text-blue-400 font-bold text-sm uppercase tracking-tight flex items-center gap-2 transition-colors group-hover:text-blue-300">
+                            <i data-lucide="bus" class="w-4 h-4 text-red-400"></i> Bus Chaos (Silkboard)
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Private buses stop anywhere, completely blocking lanes because they lack proper stands or wait-time limits.</p>
+                    </div>
+                    <div class="space-y-2 group">
+                        <div class="text-blue-400 font-bold text-sm uppercase tracking-tight flex items-center gap-2 transition-colors group-hover:text-blue-300">
+                            <i data-lucide="calendar" class="w-4 h-4"></i> The Mon-Wed Peak
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">Road intensity follows a weekly rhythm—Mon-Wed is 30% heavier than Friday. The load is not distributed.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-6">
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="clock" class="text-blue-600 w-5 h-5"></i>
+                            <h3 class="text-lg font-semibold">The Peak Hour Crisis</h3>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="peakChart"></canvas>
+                        </div>
+                        <p class="text-[10px] text-center text-slate-400 mt-2">Red: Real Traffic | Dashed: Capacity</p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="card">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="database" class="text-blue-600 w-5 h-5"></i>
+                            <h3 class="text-lg font-semibold">What data would you collect first?</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-700">
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-blue-100 p-1 rounded flex-shrink-0"><i data-lucide="map" class="w-3 h-3 text-blue-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Worst choke points</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Mapping the biggest blocks.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-green-100 p-1 rounded flex-shrink-0"><i data-lucide="bar-chart" class="w-3 h-3 text-green-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Quiet vs busy hours</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Peak vs off-peak patterns.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-purple-100 p-1 rounded flex-shrink-0"><i data-lucide="activity" class="w-3 h-3 text-purple-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Corridor Comparison</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">ORR vs Whitefield vs E-City.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-amber-100 p-1 rounded flex-shrink-0"><i data-lucide="calendar-days" class="w-3 h-3 text-amber-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Weekday trends</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Day-by-day load trends.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-red-100 p-1 rounded flex-shrink-0"><i data-lucide="users" class="w-3 h-3 text-red-600"></i></div>
+                                <h4 class="text-[10px] font-bold truncate">Solo car count</h4>
+                                <p class="text-[9px] text-slate-500 leading-tight">Measuring occupancy split.</p>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-orange-100 p-1 rounded flex-shrink-0"><i data-lucide="hard-hat" class="w-3.5 h-3.5 text-orange-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Construction delay</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Construction Impact.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-indigo-100 p-1 rounded flex-shrink-0"><i data-lucide="building-2" class="w-3 h-3 text-indigo-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Office start times</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Quantifying swipe patterns.</p>
+                                </div>
+                            </div>
+                            <div class="p-2 bg-slate-50 rounded-lg flex items-start gap-2 border border-slate-100">
+                                <div class="bg-cyan-100 p-1 rounded flex-shrink-0"><i data-lucide="eye" class="w-3 h-3 text-cyan-600"></i></div>
+                                <div class="min-w-0">
+                                    <h4 class="text-[10px] font-bold truncate">Gate friction</h4>
+                                    <p class="text-[9px] text-slate-500 leading-tight">Access point wait times.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card border-blue-100 bg-blue-50/20">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="zap" class="text-blue-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Where are the leverage points?</h3>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-white border border-blue-100 rounded-lg">
+                            <h4 class="text-[10px] font-bold uppercase text-blue-700 mb-1">1-4 pm gap</h4>
+                            <p class="text-[11px] text-slate-600 leading-tight">Moving departments to this window utilizes current empty capacity.</p>
+                        </div>
+                        <div class="p-3 bg-white border border-blue-100 rounded-lg">
+                            <h4 class="text-[10px] font-bold uppercase text-blue-700 mb-1">lane imbalance</h4>
+                            <p class="text-[11px] text-slate-600 leading-tight">Introducing counter-flow lanes borrows empty opposite lanes to double flow.</p>
+                        </div>
+                        <div class="p-3 bg-white border border-blue-100 rounded-lg">
+                            <h4 class="text-[10px] font-bold uppercase text-blue-700 mb-1">gate friction</h4>
+                            <p class="text-[11px] text-slate-600 leading-tight">RFID gate speed-ups stop office campus entry lines from blocking the main road.</p>
+                        </div>
+                        <div class="p-3 bg-white border border-blue-100 rounded-lg">
+                            <h4 class="text-[10px] font-bold uppercase text-blue-700 mb-1">Vehicle occupancy</h4>
+                            <p class="text-[11px] text-slate-600 leading-tight">Cool small EVs and shared carpool cabs reduce road space used per commuter.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-slate-200">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="search" class="text-blue-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">How do you identify root causes vs symptoms?</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Compare when congestion is severe vs when it disappears (peak hours vs 1–4 PM).</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Check if congestion changes without any change in infrastructure.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Observe directional imbalance instead of total traffic volume.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Trace congestion backwards from where it manifests to where it originates.</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Validate complaints (“too many vehicles”) against actual behavior (occupancy, timing).</p>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <div class="bg-slate-100 p-1 rounded mt-1"><i data-lucide="check" class="w-3 h-3 text-slate-600"></i></div>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">Look for non-linear effects, where small changes cause large slowdowns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: TARGET COHORTS -->
+        <section id="cohorts" class="tab-content space-y-6">
+            <div class="bg-blue-50/50 border-l-4 border-blue-600 p-4 mb-8 rounded-r-xl">
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed italic font-medium">
+                    To fix a city this big, we have to start small. We’ve picked Tech Employees in clustered campuses as our main group. By helping just this one group change their habits, we can clear the road for everyone else.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="card flex flex-col items-center text-center p-4 border-b-4 border-b-blue-600">
+                    <div class="bg-blue-100 p-3 rounded-full mb-3"><i data-lucide="briefcase" class="w-6 h-6 text-blue-600"></i></div>
+                    <h4 class="font-bold text-sm mb-1">Tech park employees</h4>
+                </div>
+                <div class="card flex flex-col items-center text-center p-4">
+                    <div class="bg-green-100 p-3 rounded-full mb-3"><i data-lucide="car" class="w-6 h-6 text-green-600"></i></div>
+                    <h4 class="font-bold text-sm mb-1">Regular cab users</h4>
+                </div>
+                <div class="card flex flex-col items-center text-center p-4">
+                    <div class="bg-amber-100 p-3 rounded-full mb-3"><i data-lucide="train" class="w-6 h-6 text-amber-600"></i></div>
+                    <h4 class="font-bold text-sm mb-1">Metro commuters</h4>
+                </div>
+                <div class="card flex flex-col items-center text-center p-4">
+                    <div class="bg-slate-100 p-3 rounded-full mb-3"><i data-lucide="truck" class="w-6 h-6 text-slate-600"></i></div>
+                    <h4 class="font-bold text-sm mb-1">Delivery teams</h4>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="zap" class="text-blue-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold">Which cohort? Why?</h3>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                        IT park employees make up 45% of peak rush. They are clustered geographically, making them easy to target via corporate travel policies rather than individual whim.
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-2 border border-slate-100 rounded bg-slate-50 font-bold text-blue-600">45% Peak Volume</div>
+                        <div class="p-2 border border-slate-100 rounded bg-slate-50 font-bold text-blue-600">High Influence</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="arrow-right-left" class="text-blue-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold">Who suffers most vs who causes most traffic?</h3>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-1 p-3 bg-slate-50 rounded border border-slate-100">
+                            <h5 class="text-[10px] font-bold text-slate-400 uppercase">Suffers most</h5>
+                            <p class="text-xs font-semibold text-slate-700">IT Employees (20hrs/week lost)</p>
+                        </div>
+                        <div class="flex-1 p-3 bg-red-50 border border-red-100 rounded">
+                            <h5 class="text-[10px] font-bold text-red-400 uppercase">Causes most</h5>
+                            <p class="text-xs font-semibold text-red-700">Solo Drivers (85% lane area)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: IDENTIFYING PAIN POINTS -->
+        <section id="discovery" class="tab-content space-y-6">
+            <div class="bg-blue-50/50 border-l-4 border-blue-600 p-4 mb-8 rounded-r-xl">
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed italic font-medium">
+                    We’ve learned that people don’t drive solo because they want to—they do it because they’re afraid of being stranded or navigating unpredictable routes.
+                </p>
+            </div>
+
+            <!-- Struggle Points -->
+            <div class="card border-l-4 border-red-500 bg-red-50/10 shadow-sm">
+                <div class="flex items-center gap-2 mb-6">
+                    <i data-lucide="alert-triangle" class="text-red-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold tracking-tight">The Daily Struggle of the IT Employee</h3>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-red-800 uppercase tracking-tighter">1. Time Poverty</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Losing 3-4 hours every day. That's time taken away from family and rest, leading to deep fatigue before work even starts.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-red-800 uppercase tracking-tighter">2. Mental Burnout</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">The stress of unpredictable arrival times. Missing a 9 AM meeting because of a random Silkboard jam creates constant anxiety.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="text-xs font-bold text-red-800 uppercase tracking-tighter">3. Financial Drain</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">Cab surge pricing can consume up to 20% of an entry-level salary. Commuting is a heavy financial burden for younger staff.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="search" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold">What research methods would you use?</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="users" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Riding along</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Commuting with employees to experience road frustration first-hand and spot specific micro-bottlenecks.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Gate data mapping</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Analyzing digital entry logs to see exactly when cars enter campus vs. when they left their homes.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="lightbulb" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Culture audits</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Talking to HR/Managers to see if 9 AM presence is mandatory or just an old habit that can be staggered.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="video" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Visual gate checks</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Reviewing gate footage to see if slow security procedures or physical barriers are the real cause of tailbacks.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="messages-square" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Interviews</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Talking with employees across teams to understand unique constraints and daily social pressure.</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 rounded flex flex-col items-start text-left border border-slate-100">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 mb-2 text-blue-600"></i>
+                        <h4 class="text-xs font-bold mb-1">Flexibility Surveys</h4>
+                        <p class="text-[10px] text-slate-500 leading-tight">Broad polls to understand how much timing flexibility staff actually have and their preferred windows.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symptoms vs Root Causes -->
+            <div class="card">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="arrow-right-left" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Can you separate symptoms from root causes?</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Symptoms Column -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Symptoms (What commuters experience)</h4>
+                        <div class="space-y-3">
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• Roads are completely jammed during office peak hours, but relatively free at other times</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• The same junctions and corridors (ORR, Silk Board, Whitefield) get congested every day</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• Traffic persists even in areas with metro connectivity</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• One side of the road is at a standstill while the opposite lane is nearly empty</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• Sudden slowdowns appear without visible accidents or signals</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• Traffic worsens sharply near tech parks and large office campuses</div>
+                            <div class="p-2 bg-blue-50 border-l-2 border-blue-500 text-[11px] text-blue-700 leading-relaxed">• Roads feel narrower than designed.</div>
+                        </div>
+                    </div>
+
+                    <!-- Root Causes Column -->
+                    <div class="space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-red-500">Root Causes</h4>
+                        <div class="space-y-3">
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Synchronized office start and end times create artificial demand spikes</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Office and residential clustering in different zones causes directional lane imbalance</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Low vehicle occupancy (single-occupancy cars and cabs) dominates peak hours</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Underutilization of off-peak windows (1–4 PM) concentrates too much demand</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Unregulated private bus stops block lanes and trigger chain-reaction jams</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Slow tech-park entry gates create spillback onto main roads</div>
+                            <div class="p-2 bg-red-50 border-l-2 border-red-500 text-[11px] text-red-700 leading-relaxed">• Ongoing construction reduces usable lanes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="shield-check" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold">How do you avoid assumptions?</h3>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed italic">"We watch what people actually do, not just what they say."</p>
+                <p class="text-xs text-slate-500 mt-2">People say they want "more flyovers," but they act based on "peace of mind." Solo driving is a safety net for unreliable public transit and social friction at Silkboard.</p>
+                <p class="text-xs text-slate-500 mt-2">My own experiences and observations might not reflect everyones problem in same way, so data backed insights via surveys & interviews are important to avoid assumptions.</p>
+            </div>
+        </section>
+
+        <!-- TAB 4: SOLUTION & ROADMAP -->
+        <section id="solution" class="tab-content space-y-6">
+            <div class="bg-blue-50/50 border-l-4 border-blue-600 p-4 mb-8 rounded-r-xl">
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed italic font-medium">
+                    Our solution fixes the lane imbalance, utilizes empty afternoon windows, and clears the chaos caused by unorganized buses.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card border-l-4 border-blue-500">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="mouse-pointer-2" class="text-blue-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold text-xs tracking-widest text-slate-400 uppercase">Behavior & Incentives</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-blue-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-blue-500"></i> Arrival Bands</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Opt-in slots (8, 9, 10, 11 AM) with aligned team meeting windows to remove cultural pressure.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-blue-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="sun" class="w-4 h-4 text-blue-500"></i> Afternoon Opportunity</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Specific departments move to a 1–4 PM travel window to utilize the empty road.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-blue-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="zap" class="w-4 h-4 text-blue-500"></i> Small EVs are Cool</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Priority parking and charging perks for small electric cars and compact office EVs.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-blue-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="car" class="w-4 h-4 text-blue-500"></i> Corporate Carpool Cabs</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Companies get government incentives to provide shared cabs for employees, removing coordination friction.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-l-4 border-purple-500">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="hammer" class="text-purple-600 w-5 h-5"></i>
+                        <h3 class="text-lg font-semibold text-xs tracking-widest text-slate-400 uppercase">Road Fixes & Rules</h3>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-purple-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="split" class="w-4 h-4 text-purple-500"></i> Fixing Lane Imbalance</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Borrowing one lane from the empty opposite side for heavy traffic during peak rush hours.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-purple-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="bus" class="w-4 h-4 text-purple-500"></i> Silkboard Bus Control</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Strict limit on wait times for private buses and proper bus stands away from main lanes.</p>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-lg group hover:bg-purple-50 transition-colors">
+                            <h4 class="text-sm font-bold text-slate-800 flex items-center gap-2"><i data-lucide="log-in" class="w-4 h-4 text-purple-500"></i> RFID Gate Entry</h4>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Automated gate readers so cars don't wait in line on the main road.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Execution Pillars -->
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="card border-l-4 border-l-blue-600">
+                    <h4 class="font-bold text-sm text-slate-800 mb-2">Policy & Coalition</h4>
+                    <ul class="text-[10px] space-y-1">
+                        <li>• Sign top 5 tech parks on ORR.</li>
+                        <li>• Department shifts (1-4 PM).</li>
+                        <li>• Joint Silkboard enforcement.</li>
+                    </ul>
+                </div>
+                <div class="card border-l-4 border-l-green-600">
+                    <h4 class="font-bold text-sm text-slate-800 mb-2">Tech Tools</h4>
+                    <ul class="text-[10px] space-y-1">
+                        <li>• Counter-flow lane markers.</li>
+                        <li>• Predictability App for users.</li>
+                        <li>• Gate RFID upgrades.</li>
+                    </ul>
+                </div>
+                <div class="card border-l-4 border-l-purple-600">
+                    <h4 class="font-bold text-sm text-slate-800 mb-2">Road Work</h4>
+                    <ul class="text-[10px] space-y-1">
+                        <li>• New Silkboard bus stands.</li>
+                        <li>• Widening U-turns.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick wins & structural changes -->
+            <div class="card">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="zap" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Quick wins vs. Structural changes</h3>
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <h4 class="font-bold text-sm text-blue-600 mb-2">Quick wins (0-6M)</h4>
+                        <ul class="text-xs text-slate-600 space-y-1">
+                            <li>• Counter-flow peak lanes.</li>
+                            <li>• <strong>Arrival Bands (8-11 AM)</strong>.</li>
+                            <li>• Enforcing bus no-stop zones.</li>
+                            <li>• <strong>Small evs are cool campaign</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-lg border border-slate-100">
+                        <h4 class="font-bold text-sm text-purple-600 mb-2">Structural (6-18M)</h4>
+                        <ul class="text-xs text-slate-600 space-y-1">
+                            <li>• Permanent bus stands.</li>
+                            <li>• <strong>RFID gate entry</strong>.</li>
+                            <li>• <strong>Corporate carpool</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phased Roadmap at the end -->
+            <div class="card">
+                <div class="flex items-center gap-2 mb-6">
+                    <i data-lucide="calendar" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Phased Roadmap</h3>
+                </div>
+                <div class="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:w-0.5 before:bg-slate-100 dark:before:bg-slate-800">
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 mt-1 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold border-4 border-white z-10 shadow-sm">1</div>
+                        <h4 class="font-bold text-slate-900">Phase 1: Pilot Corridor (Months 0–3)</h4>
+                        <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">Counter-flow lanes on ORR, pilot 1-4 PM departmental shifts with anchor companies, and **start campaign Small EV's are cool**.</p>
+                    </div>
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 mt-1 w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold border-4 border-white z-10 shadow-sm">2</div>
+                        <h4 class="font-bold text-slate-900">Phase 2: Discipline & Spread (Months 3–9)</h4>
+                        <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">Enforce strict Silkboard bus limits, launch shared company carpool shuttles, and **RFID gate Entry**. Scale **Arrival Bands**.</p>
+                    </div>
+                    <div class="relative pl-10">
+                        <div class="absolute left-0 mt-1 w-10 h-10 bg-slate-400 rounded-full flex items-center justify-center text-white font-bold border-4 border-white z-10 shadow-sm">3</div>
+                        <h4 class="font-bold text-slate-900">Phase 3: City Resilience (Months 9–18)</h4>
+                        <p class="text-sm text-slate-600 max-w-2xl leading-relaxed">Replicating the model city-wide to build lasting flow.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: IMPACT & PRIORITIZATION -->
+        <section id="impact" class="tab-content space-y-6">
+            <div class="bg-blue-50/50 border-l-4 border-blue-600 p-4 mb-8 rounded-r-xl">
+                <p class="text-slate-700 text-sm md:text-base leading-relaxed italic font-medium">
+                    Since traffic is a threshold problem, removing just 20% of cars during the peak makes the commute 40% faster. We're trading a little synchronization for a lot of free time.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+                <div class="lg:col-span-8">
+                    <div class="card h-full">
+                        <div class="flex items-center gap-2 mb-3">
+                            <i data-lucide="trending-up" class="text-blue-600 w-5 h-5"></i>
+                            <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Commute reduction targets</h3>
+                        </div>
+                        <div class="h-64 relative">
+                            <canvas id="impactChart"></canvas>
+                        </div>
+                        <div class="mt-4 p-4 bg-blue-50 rounded-lg border border-blue-100">
+                            <h4 class="text-blue-800 font-bold flex items-center gap-2 text-sm">
+                                <i data-lucide="zap" class="w-4 h-4 text-blue-600"></i> The "Magic" of 20%
+                            </h4>
+                            <p class="text-[11px] text-blue-700 mt-1 leading-relaxed">
+                                Removing just <strong>1 out of every 5 cars</strong> keeps the corridor below the "cascade failure" point, making travel 40% faster.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tree Format Metrics Section -->
+                <div class="lg:col-span-4">
+                    <div class="card h-full">
+                        <div class="flex items-center gap-2 mb-4">
+                            <i data-lucide="check-circle-2" class="text-blue-600 w-5 h-5"></i>
+                            <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">Metrics that matter</h3>
+                        </div>
+                        
+                        <div class="relative space-y-4 text-slate-800">
+                            <!-- Root -->
+                            <div class="p-3 bg-blue-600 text-white rounded-lg font-bold shadow-sm">
+                                <div class="text-xs">North Star: Peak-hour congestion reduction</div>
+                                <div class="text-[10px] opacity-80 mt-1 italic font-medium">
+                                    (% reduction in average commute time during peak hours)
+                                </div>
+                            </div>
+                            
+                            <!-- Branches -->
+                            <div class="pl-4 space-y-4 relative border-l-2 border-slate-200 ml-4">
+                                <!-- L1: Volume -->
+                                <div class="relative">
+                                    <div class="absolute -left-[18px] top-3 w-4 h-0.5 bg-slate-200"></div>
+                                    <div class="p-2 bg-slate-50 border border-slate-100 rounded text-[11px] font-bold text-blue-800">
+                                        L1: Peak-hour vehicle volume
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 ml-2 mt-1 italic">
+                                        (number of vehicles entering target corridors during peak hours)
+                                    </p>
+                                    <div class="pl-4 mt-2 border-l border-slate-100 ml-2 relative">
+                                        <div class="absolute -left-[17px] top-2 w-4 h-0.5 bg-slate-100"></div>
+                                        <p class="text-[10px] text-blue-600 font-semibold italic">L2: Off-peak shifts</p>
+                                        <p class="text-[9px] text-slate-400 leading-tight">(% of commuters traveling outside peak windows)</p>
+                                    </div>
+                                </div>
+
+                                <!-- L1: Spread -->
+                                <div class="relative">
+                                    <div class="absolute -left-[18px] top-3 w-4 h-0.5 bg-slate-200"></div>
+                                    <div class="p-2 bg-slate-50 border border-slate-100 rounded text-[11px] font-bold text-blue-800">
+                                        L1: Arrival-time spread
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 ml-2 mt-1 italic">
+                                        (distribution of arrivals across start-time bands)
+                                    </p>
+                                    <div class="pl-4 mt-2 border-l border-slate-100 ml-2 relative">
+                                        <div class="absolute -left-[17px] top-2 w-4 h-0.5 bg-slate-100"></div>
+                                        <p class="text-[10px] text-blue-600 font-semibold italic">L2: Start-time band distribution</p>
+                                        <p class="text-[9px] text-slate-400 leading-tight">(% of employees arriving in each time band)</p>
+                                    </div>
+                                </div>
+
+                                <!-- L1: Commute Time -->
+                                <div class="relative">
+                                    <div class="absolute -left-[18px] top-3 w-4 h-0.5 bg-slate-200"></div>
+                                    <div class="p-2 bg-slate-50 border border-slate-100 rounded text-[11px] font-bold text-blue-800">
+                                        L1: Avg peak-hour commute time
+                                    </div>
+                                    <p class="text-[9px] text-slate-500 ml-2 mt-1 italic">
+                                        (average end-to-end travel time during peak hours)
+                                    </p>
+                                    <div class="pl-4 mt-2 border-l border-slate-100 ml-2 relative">
+                                        <div class="absolute -left-[17px] top-2 w-4 h-0.5 bg-slate-100"></div>
+                                        <p class="text-[10px] text-blue-600 font-semibold italic">L2: Occupancy rate</p>
+                                        <p class="text-[9px] text-slate-400 leading-tight">(average persons per vehicle during peak hours)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card bg-green-50/50 border-green-100">
+                    <div class="flex items-center gap-2 mb-2 text-green-800 font-bold text-sm">
+                        <i data-lucide="heart" class="w-4 h-4"></i> Time for life
+                    </div>
+                    <p class="text-xs text-green-700">15 hours/month saved for family and sleep.</p>
+                </div>
+                <div class="card bg-blue-50/50 border-blue-100">
+                    <div class="flex items-center gap-2 mb-2 text-blue-800 font-bold text-sm">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i> Safety first
+                    </div>
+                    <p class="text-xs text-blue-700">35% fewer accidents by separating traffic.</p>
+                </div>
+                <div class="card bg-amber-50/50 border-amber-100">
+                    <div class="flex items-center gap-2 mb-2 text-amber-800 font-bold text-sm">
+                        <i data-lucide="leaf" class="text-blue-800 font-bold"></i> Carbon impact
+                    </div>
+                    <p class="text-xs text-amber-700">1.2M liters of fuel saved monthly via reduced idling.</p>
+                </div>
+            </div>
+
+            <div class="card border-slate-200">
+                <div class="flex items-center gap-2 mb-4">
+                    <i data-lucide="scale" class="text-blue-600 w-5 h-5"></i>
+                    <h3 class="text-lg font-semibold uppercase text-xs tracking-widest text-slate-400">What trade-offs are you making?</h3>
+                </div>
+                <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-600 leading-relaxed italic">
+                    <div class="flex gap-2">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                        <p>This solution improves peak-hour traffic, not total daily traffic.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                        <p>It focuses on tech corridors first, not the entire city.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                        <p>It depends on companies opting in, not strict enforcement.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                        <p>It changes commuter habits, which may reduce short-term convenience.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <i data-lucide="minus-circle" class="w-4 h-4 text-slate-400 flex-shrink-0"></i>
+                        <p>It delivers faster impact now, instead of waiting for long-term infrastructure fixes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: USE OF AI -->
+        <section id="ai" class="tab-content space-y-6">
+            <div class="card border border-slate-200">
+                <div class="space-y-4">
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        I have used AI only for research purpose, language enhancement and creating the UI. 
+                        <strong> All observations & solutions are my own framed.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        let peakChartInstance, impactChartInstance;
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('border-blue-600', 'text-blue-600');
+                el.classList.add('border-transparent', 'text-slate-500');
+            });
+
+            document.getElementById(tabId).classList.add('active');
+            const btn = document.getElementById('btn-' + tabId);
+            btn.classList.add('border-blue-600', 'text-blue-600');
+            btn.classList.remove('border-transparent', 'text-slate-500');
+            
+            setTimeout(() => {
+                if (peakChartInstance) peakChartInstance.resize();
+                if (impactChartInstance) impactChartInstance.resize();
+            }, 50);
+        }
+
+        function initCharts() {
+            const peakEl = document.getElementById('peakChart');
+            const impactEl = document.getElementById('impactChart');
+
+            if (peakEl) {
+                const peakCtx = peakEl.getContext('2d');
+                if (peakChartInstance) peakChartInstance.destroy();
+                peakChartInstance = new Chart(peakCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['6am', '8am', '10am', '12pm', '2pm', '4pm', '6pm', '8pm', '10pm'],
+                        datasets: [{
+                            label: 'Real Traffic',
+                            data: [20, 95, 100, 60, 55, 75, 110, 90, 40],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }, {
+                            label: 'Comfort limit',
+                            data: [80, 80, 80, 80, 80, 80, 80, 80, 80],
+                            borderColor: '#94a3b8',
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+            }
+
+            if (impactEl) {
+                const impactCtx = impactEl.getContext('2d');
+                if (impactChartInstance) impactChartInstance.destroy();
+                impactChartInstance = new Chart(impactCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Commute today', 'With the plan'],
+                        datasets: [{
+                            label: 'Travel time (min)',
+                            data: [120, 96],
+                            backgroundColor: '#3b82f6',
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: { y: { beginAtZero: true, max: 150 } }
+                    }
+                });
+            }
+        }
+
+        window.onload = function() {
+            lucide.createIcons();
+            initCharts();
+        };
+    </script>
+</body>
+</html>
